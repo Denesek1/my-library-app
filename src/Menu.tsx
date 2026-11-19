@@ -15,6 +15,8 @@ export default function Menu() {
       <NavLink to="/favorites">Избранное: {count}</NavLink>
       {" | "}
       <NavLink to="/about" end>О библиотеке</NavLink>
+      {" | "}
+      <NavLink to="/parking">Парковка</NavLink>   {/* ← добавили */}
     </nav>
   );
 }

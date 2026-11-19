@@ -6,6 +6,7 @@ import BooksPage from "./pages/BooksPage";
 import BookPage from "./pages/BookPage";
 import AboutPage from "./pages/AboutPage";
 import FavoritesPage from "./pages/FavoritesPage";
+import ParkingPage from "./pages/ParkingPage";   // ← добавили
 
 export default function App() {
   const [favoriteIds, setFavoriteIds] = useState<number[]>([]);
@@ -52,6 +53,7 @@ export default function App() {
           }
         />
         <Route path="/about" element={<AboutPage />} />
+        <Route path="/parking" element={<ParkingPage />} />   {/* ← добавили */}
         <Route path="*" element={<h1>Страница не найдена</h1>} />
       </Route>
     </Routes>
