@@ -5,6 +5,7 @@ import {
   calculateFinance,
   createState,
   forceMode,
+  newCar,
   occupancyPercent,
   tick,
   type Settings,
@@ -93,6 +94,10 @@ export default function ParkingPage() {
         <button onClick={togglePeak}>
           {settings.peakEnabled ? "Отключить часы пик" : "Включить часы пик"}
         </button>
+        <button onClick={()=>setState(prev=>{
+          
+          const t=newCar(prev, settings)
+          return {...prev,...t}})}>+ </button>
       </div>
 
       <h1>Парковка</h1>

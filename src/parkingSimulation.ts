@@ -263,3 +263,33 @@ export function forceMode(state: State, s: Settings, mode: "normal" | "peak"): S
     modeLeft: mode === "peak" ? s.peakDuration : s.normalDuration,
   };
 }
+
+export function newCar(prev:State, s:Settings){
+  const spots = prev.spots.map((sp) =>
+    sp.car ? { ...sp, car: { ...sp.car } } : sp
+  );
+  let rejectedEntry = prev.rejectedEntry;
+  let nextCarId = prev.nextCarId;
+  let served = prev.served;
+  const queue = prev.queue;
+  const freeSpot = spots.find((sp) => !sp.car);
+    if (freeSpot) {
+      freeSpot.car = {
+        id: nextCarId++,
+        stayLeft: randomStay(s),
+        parkedSec: 0,
+        parkCost: 0,
+      };
+      served++;
+      return {queue, rejectedEntry}
+    } else if (s.maxQueue === 0) {
+      rejectedEntry++;
+      return {queue, rejectedEntry}
+    } else if (queue.length < s.maxQueue) {
+      queue.push({ id: nextCarId++, waited: 0 });
+      return {queue, rejectedEntry}
+    } else {
+      rejectedEntry++;
+      return {queue, rejectedEntry}
+    }
+  }
